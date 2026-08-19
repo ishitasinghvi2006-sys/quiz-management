@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------- Color tokens ---------- */
+  --color-ink: #1B2430;
+  --color-ink-soft: #2A3444;
+  --color-paper: #FAF7F0;
+  --color-paper-dim: #F0ECE1;
+  --color-amber: #F2A93B;
+  --color-amber-soft: #FCEBC9;
+  --color-sage: #4C9A6A;
+  --color-coral: #E15554;
+  --color-charcoal: #21262D;
+  --color-charcoal-60: rgba(33, 38, 45, 0.6);
+
+  /* ---------- Type tokens ---------- */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-charcoal);
+}
+
+::selection {
+  background-color: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus ring everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
